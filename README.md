@@ -66,7 +66,7 @@ $BUGSPLAT_CLIENT_SECRET = "your-client-secret"
 
 <img width="1536" height="1059" alt="Visual Studio Project Properties" src="https://github.com/user-attachments/assets/11fee98f-22da-4e27-8ad4-2dece5b19d97" />
 
-6. Rebuild the project. A post-build step uploads its symbols with `symbol-upload-windows.exe`, which `Tools\Get-SymbolUpload.ps1` downloads on the first build; to build without uploading, pass `/p:PostBuildEventUseInBuild=false`. Run the sample outside of the Visual Studio debugger (Ctrl+F5). This is important since the debugger interferes with the BugSplat library's exception handling. You should see a dialog such as that shown below:
+6. Rebuild the project. A post-build step uploads its symbols with the [BugSplat CLI](https://github.com/BugSplat-Git/bugsplat-cli), `Tools\bugsplat.exe`, which `Tools\Get-BugSplatCli.ps1` downloads on the first build; to build without uploading, pass `/p:PostBuildEventUseInBuild=false`. Run the sample outside of the Visual Studio debugger (Ctrl+F5). This is important since the debugger interferes with the BugSplat library's exception handling. You should see a dialog such as that shown below:
 
 <img alt="BugSplat Crash Dialog" src="https://raw.githubusercontent.com/BugSplat-Git/bugsplat-docs/master/.gitbook/assets/windows-crash-dialog-light.png" />
 
@@ -128,7 +128,7 @@ BugSplat g_BugSplat(BUGSPLAT_DATABASE, APPLICATION_NAME, APPLICATION_VERSION);
 7. **Configure a Post-Build step** to upload your application's symbol files. Your script should authenticate using OAuth Client Credentials. You can create credentials on the Integrations page under the OAuth tab.
 
 ```
-symbol-upload-windows.exe -b your-database -a your-app -v your-version -i your-client-id -s your-client-secret -d "$(OutputDir)\"
+bugsplat.exe symbols upload -b your-database -a your-app -v your-version --client-id your-client-id --client-secret your-client-secret -d "$(OutputDir)\" -f "*.{pdb,exe,dll}"
 ```
 
 To get complete symbolicated call stacks and variable names for each crash, you should upload all `**.exe**`, `**.dll**`, and `**.pdb**` files for your product every time you build a release version of your application for distribution or internal testing.
@@ -203,7 +203,7 @@ This repository is the contents of the `BugSplat.zip` and `BugSplatDotNet.zip` a
 1. Download both zips from the release
 2. Extract `BugSplatDotNet.zip` over the repository, then `BugSplat.zip`. Both zips contain the x64 runtime, signed separately, so extracting `BugSplat.zip` last keeps those binaries the same as the C++ SDK's
 3. Delete `Samples/MyWinUI3Crasher/MyWinUI3Crasher/Scripts/Prepare.ps1` if the zip includes it. It is a release build script, and [bugsplat-windows#264](https://github.com/BugSplat-Git/bugsplat-windows/pull/264) removes it from the zip
-4. Update the version in this README, then commit everything except `Tools/symbol-upload-windows.exe`, which `.gitignore` excludes
+4. Update the version in this README, then commit everything except the exes in `Tools`, which `.gitignore` excludes
 
 ## License 🪪
 
