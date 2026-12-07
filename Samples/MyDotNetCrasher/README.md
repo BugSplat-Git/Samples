@@ -47,8 +47,7 @@ show file names and line numbers without shipping PDBs.
 ### Mixed-mode C#/C++ (P/Invoke into `MyDotNetCrasherNative.dll`)
 
 These fault across the managed→native boundary, so the crash stack is one unified C#/C++ trace —
-the cases BugSplat and [`bugsplat-cdb`](https://github.com/BugSplat-Git/bugsplat-cdb)
-symbolicate as a single interleaved stack:
+the cases BugSplat symbolicates as a single interleaved stack:
 
 | Mode | Shape |
 | --- | --- |
