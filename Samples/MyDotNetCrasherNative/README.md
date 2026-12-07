@@ -6,8 +6,7 @@ and the Mixed-Mode cards of [`MyDotNetWinUI3Crasher`](../MyDotNetWinUI3Crasher) 
 [`MyDotNetFrameworkWpfCrasher`](../MyDotNetFrameworkWpfCrasher) (plus the WPF sample's Heap
 Corruption card). Each fault happens in native code called from
 managed code, so the resulting minidump has a call stack that crosses the C#/C++ boundary — the
-cases BugSplat and [`bugsplat-cdb`](https://github.com/BugSplat-Git/bugsplat-cdb) symbolicate as
-one unified, interleaved managed+native stack.
+cases BugSplat symbolicates as one unified, interleaved managed+native stack.
 
 ## Exports
 
@@ -38,7 +37,7 @@ registry setup.
 msbuild MyDotNetCrasherNative.vcxproj -p:Configuration=Release -p:Platform=x64
 ```
 
-x64 only, `v143` toolset, PDB emitted in both configs (BugSplat/bugsplat-cdb need it to
+x64 only, `v143` toolset, PDB emitted in both configs (BugSplat needs it to
 symbolicate the native half of the stack). A .NET SDK project can't build a `.vcxproj` under
 `dotnet build`, so the .NET samples consume this DLL **prebuilt** — build it first, then the
 samples copy `MyDotNetCrasherNative.dll` + `.pdb` next to their exe. The two source files
