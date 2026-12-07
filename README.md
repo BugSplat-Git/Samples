@@ -28,6 +28,7 @@ C++ samples, using `BugSplat.h`:
 - **MyDotNetWinUI3Crasher** - A .NET 10 WinUI 3 application sample
 - **MyDotNetFrameworkWpfCrasher** - A .NET Framework 4.7.2 WPF application sample
 - **MyDotNetFrameworkHostCrasher** - A native C++ application that hosts the .NET Framework runtime and crashes in C# code
+- **MyDotNetHostCrasher** - A native C++ application that hosts the .NET 10 runtime and crashes in C# code
 - **MyDotNetCrasherNative** - The native DLL the .NET samples call to produce mixed-mode C#/C++ crashes
 
 The samples build against the BugSplat for Windows SDK (9.3.0) in the `BugSplat` folder:
@@ -86,10 +87,13 @@ The .NET samples reference `BugSplatDotNet.dll` from `BugSplat\dotnet\` and copy
 | [MyDotNetWinUI3Crasher](Samples/MyDotNetWinUI3Crasher) | `MyDotNetWinUI3Crasher.sln` | .NET 10 WinUI 3 |
 | [MyDotNetFrameworkWpfCrasher](Samples/MyDotNetFrameworkWpfCrasher) | `MyDotNetFrameworkWpfCrasher.sln` | .NET Framework 4.7.2 WPF |
 | [MyDotNetFrameworkHostCrasher](Samples/MyDotNetFrameworkHostCrasher) | `MyDotNetFrameworkHostCrasher.sln` | Native C++ hosting .NET Framework 4.7.2 |
+| [MyDotNetHostCrasher](Samples/MyDotNetHostCrasher) | `MyDotNetHostCrasher.sln` | Native C++ hosting .NET 10 |
 
 As with the C++ samples, set your database in the sample's source, add your Client ID and Client Secret to the sample's `Scripts\env.ps1` so that the build uploads symbols, and run outside the debugger.
 
 The mixed-mode modes in `MyDotNetCrasher`, `MyDotNetWinUI3Crasher` and `MyDotNetFrameworkWpfCrasher` call into [MyDotNetCrasherNative](Samples/MyDotNetCrasherNative), which is built by the same solutions.
+
+If your application is a native C++ program that loads .NET, use the two host samples instead: they integrate the C++ SDK (`BugSplat.h`) in the host and call `SetCrashType(8)` so BugSplat names the managed frames. On .NET 10, access violations in managed code fail fast and are reported only when `BugSplatWer.dll` is registered (see [Registry Configuration](#registry-configuration)).
 
 ## Integration 🏗️
 
