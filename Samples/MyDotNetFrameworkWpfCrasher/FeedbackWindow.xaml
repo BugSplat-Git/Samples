@@ -6,8 +6,8 @@
     WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
     Background="{StaticResource ScreenBgBrush}" FontFamily="Segoe UI">
     <StackPanel Margin="20">
-        <TextBlock Text="Title" Foreground="{StaticResource TextSecondaryBrush}" />
-        <TextBox x:Name="TitleBox" Style="{StaticResource BoxedTextBoxStyle}" />
+        <TextBlock Text="Group" Foreground="{StaticResource TextSecondaryBrush}" />
+        <TextBox x:Name="FeedbackGroupBox" Style="{StaticResource BoxedTextBoxStyle}" />
         <TextBlock Text="What happened?" Foreground="{StaticResource TextSecondaryBrush}" />
         <TextBox x:Name="DescriptionBox" Style="{StaticResource BoxedTextBoxStyle}" MinHeight="96"
                  AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" />

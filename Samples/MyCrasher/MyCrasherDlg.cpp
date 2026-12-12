@@ -389,12 +389,12 @@ void CMyCrasherDlg::OnBnClickedUserFeedback()
 	{
 		if (dlg.m_strAttachmentPath.IsEmpty())
 		{
-			g_BugSplat->PostFeedback(dlg.m_strTitle, dlg.m_strDescription);
+			g_BugSplat->PostFeedback(dlg.m_strGroup, dlg.m_strDescription);
 		}
 		else
 		{
 			std::vector<const wchar_t*> attachments = { (LPCTSTR)dlg.m_strAttachmentPath };
-			g_BugSplat->PostFeedback(dlg.m_strTitle, dlg.m_strDescription, attachments);
+			g_BugSplat->PostFeedback(dlg.m_strGroup, dlg.m_strDescription, attachments);
 		}
 
 		MessageBox(L"User feedback sent to BugSplat!", L"Feedback Sent", MB_OK | MB_ICONINFORMATION);
