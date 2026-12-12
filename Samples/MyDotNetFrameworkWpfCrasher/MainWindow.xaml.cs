@@ -57,11 +57,11 @@ public partial class MainWindow : Window
         if (!string.IsNullOrWhiteSpace(dialog.UserEmail)) App.BugSplat.Email = dialog.UserEmail;
 
         // Read the dialog's text boxes here: WPF controls only work on the UI thread.
-        var title = dialog.FeedbackTitle;
+        var group = dialog.FeedbackGroup;
         var description = dialog.FeedbackDescription;
 
         // PostFeedback blocks on the monitor process; keep it off the UI thread.
-        var result = await Task.Run(() => App.BugSplat.PostFeedback(title, description));
+        var result = await Task.Run(() => App.BugSplat.PostFeedback(group, description));
 
         AddRecentActivity(result.Success ? $"Feedback sent · crash {result.CrashId}" : "Feedback could not be sent");
         if (!result.Success)

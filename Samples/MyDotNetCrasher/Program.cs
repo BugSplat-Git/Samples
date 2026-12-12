@@ -63,7 +63,7 @@ bugsplat.QuietMode = true;
 switch (mode)
 {
     case "feedback":
-        var result = bugsplat.PostFeedback("MyDotNetCrasher feedback", "Hello from .NET 10 via BugSplatDotNet.");
+        var result = bugsplat.PostFeedback("Idea", "Hello from .NET 10 via BugSplatDotNet.");
         Console.WriteLine($"Feedback posted: success={result.Success}, crashId={result.CrashId}");
         Console.WriteLine($"  {result.InfoUrl}");
         break;

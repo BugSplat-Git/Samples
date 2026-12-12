@@ -12,7 +12,7 @@ CUserFeedbackDlg::CUserFeedbackDlg(CWnd* pParent)
 void CUserFeedbackDlg::DoDataExchange(CDataExchange* pDX)
 {
 	CDialog::DoDataExchange(pDX);
-	DDX_Text(pDX, IDC_EDIT_FEEDBACK_TITLE, m_strTitle);
+	DDX_Text(pDX, IDC_EDIT_FEEDBACK_GROUP, m_strGroup);
 	DDX_Text(pDX, IDC_EDIT_FEEDBACK_DESCRIPTION, m_strDescription);
 }
 
