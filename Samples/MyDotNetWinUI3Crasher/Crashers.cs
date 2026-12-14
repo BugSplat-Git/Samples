@@ -41,7 +41,7 @@ internal static class Crashers
         while (true) Thread.Sleep(10);
     }
 
-    // --- Extra shapes for parity with the console sample's cDAC fixtures ---
+    // --- Extra shapes for parity with the console sample's crash modes ---
 
     public static void DeepA(int n) => DeepB(n - 1);
     private static void DeepB(int n) => DeepC(n - 1);

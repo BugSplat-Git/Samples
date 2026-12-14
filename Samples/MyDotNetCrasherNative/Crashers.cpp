@@ -1,9 +1,8 @@
 // MyDotNetCrasherNative — native C++ crash surface for the .NET samples.
 //
 // Each export is P/Invoked from C# so the resulting crash dump has a call stack that
-// crosses the C#/C++ boundary. These are the cases BugSplat and bugsplat-cdb symbolicate
-// as one unified managed+native stack, and the fixtures used to compare bugsplat-cdb against
-// the Visual Studio debugger. x64 only, matching the .NET samples.
+// crosses the C#/C++ boundary. These are the cases BugSplat symbolicates as one unified
+// managed+native stack. x64 only, matching the .NET samples.
 //
 // Flat C ABI (extern "C", __cdecl) so C# can P/Invoke with CallingConvention.Cdecl.
 

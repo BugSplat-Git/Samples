@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{7D2E4A90-5C1B-4F8E-9A3D-2B6C8E1F0A47}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>MyDotNetHostCrasher</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>MyDotNetHostCrasher</ProjectName>
+    <!-- Root of the BugSplat SDK layout (inc/, <plat>\<cfg>\lib\{md,mt,dll}, bin\).
+         Override to test a different SDK, e.g. /p:BugSplatDir=C:\path\to\BugSplat\ -->
+    <BugSplatDir Condition="'$(BugSplatDir)' == ''">..\..\BugSplat\</BugSplatDir>
+    <!-- Paths below concatenate directly, so an override must end in a separator. -->
+    <BugSplatDir Condition="!HasTrailingSlash('$(BugSplatDir)')">$(BugSplatDir)\</BugSplatDir>
+    <!-- The managed half of the sample, built through the ProjectReference below and copied next to the exe. -->
+    <ManagedProjectDir>$(MSBuildThisFileDirectory)..\MyDotNetHostCrasherManaged\</ManagedProjectDir>
+    <ManagedAssembly>MyDotNetHostCrasherManaged</ManagedAssembly>
+    <ManagedTargetFramework>net10.0</ManagedTargetFramework>
+    <ManagedOutDir>$(ManagedProjectDir)bin\$(Configuration)\$(ManagedTargetFramework)\</ManagedOutDir>
+    <!-- nethost.h, hostfxr.h, coreclr_delegates.h, nethost.lib and nethost.dll come from the
+         Microsoft.NETCore.App.Host.win-x64 pack of an installed .NET SDK. Any version of the pack works.
+         Override with /p:NetHostDir=C:\path\to\Microsoft.NETCore.App.Host.win-x64\<version>\runtimes\win-x64\native\ -->
+    <DotNetRoot Condition="'$(DotNetRoot)' == ''">$(DOTNET_ROOT)</DotNetRoot>
+    <DotNetRoot Condition="'$(DotNetRoot)' == ''">$(ProgramW6432)\dotnet</DotNetRoot>
+    <DotNetRoot Condition="!HasTrailingSlash('$(DotNetRoot)')">$(DotNetRoot)\</DotNetRoot>
+    <NetHostPackRoot>$(DotNetRoot)packs\Microsoft.NETCore.App.Host.win-x64\</NetHostPackRoot>
+    <_NetHostPackDirs Condition="Exists('$(NetHostPackRoot)')">$([System.IO.Directory]::GetDirectories('$(NetHostPackRoot)'))</_NetHostPackDirs>
+    <NetHostDir Condition="'$(NetHostDir)' == '' and '$(_NetHostPackDirs)' != ''">$(_NetHostPackDirs.Substring($([MSBuild]::Add($(_NetHostPackDirs.LastIndexOf(';')), 1))))\runtimes\win-x64\native\</NetHostDir>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>$(BugSplatDir)$(Platform)\$(Configuration)\bin\</OutDir>
+    <IncludePath>$(VC_IncludePath);$(WindowsSDK_IncludePath);</IncludePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <OutDir>$(BugSplatDir)$(Platform)\$(Configuration)\bin\</OutDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(BugSplatDir)inc;$(NetHostDir)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <SDLCheck>true</SDLCheck>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <SuppressStartupBanner>false</SuppressStartupBanner>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(BugSplatDir)$(Platform)\$(Configuration)\lib\md;$(NetHostDir);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>BugSplat.lib;nethost.lib;$(CoreLibraryDependencies);%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>REM  post build event to send exe and pdb files to BugSplat
+powershell -NoProfile -ExecutionPolicy Bypass -file "$(ProjectDir)Scripts\SymbolUpload.ps1" -projectDir "$(ProjectDir)\" -outDir "$(OutputPath)\"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(BugSplatDir)inc;$(NetHostDir)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <SDLCheck>true</SDLCheck>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <SuppressStartupBanner>false</SuppressStartupBanner>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalLibraryDirectories>$(BugSplatDir)$(Platform)\$(Configuration)\lib\md;$(NetHostDir);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>BugSplat.lib;nethost.lib;$(CoreLibraryDependencies);%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>REM  post build event to send exe and pdb files to BugSplat
+powershell -NoProfile -ExecutionPolicy Bypass -file "$(ProjectDir)Scripts\SymbolUpload.ps1" -projectDir "$(ProjectDir)\" -outDir "$(OutputPath)\"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="MyDotNetHostCrasher.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="MyDotNetHostCrasher.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="README.md" />
+    <None Include="Scripts\SymbolUpload.ps1" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Builds the managed project first, as Any CPU whichever platform this project uses. -->
+    <ProjectReference Include="..\MyDotNetHostCrasherManaged\MyDotNetHostCrasherManaged.csproj">
+      <Project>{b3f1c2d4-8e6a-4c5b-a7d9-1e2f3a4b5c6d}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+      <SetPlatform>Platform=AnyCPU</SetPlatform>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Files the exe needs next to it at run time: the managed assembly with its symbols, runtime
+         configuration and dependency manifest, plus nethost.dll. -->
+    <ManagedOutput Include="$(ManagedOutDir)$(ManagedAssembly).dll" />
+    <ManagedOutput Include="$(ManagedOutDir)$(ManagedAssembly).pdb" />
+    <ManagedOutput Include="$(ManagedOutDir)$(ManagedAssembly).runtimeconfig.json" />
+    <ManagedOutput Include="$(ManagedOutDir)$(ManagedAssembly).deps.json" />
+    <ManagedOutput Include="$(NetHostDir)nethost.dll" />
+  </ItemGroup>
+  <Target Name="CheckNetHostPack" BeforeTargets="ClCompile">
+    <Error Condition="!Exists('$(NetHostDir)nethost.h')" Text="The .NET host pack was not found under '$(NetHostPackRoot)'. Install a .NET SDK, or pass /p:NetHostDir=&lt;path to Microsoft.NETCore.App.Host.win-x64\&lt;version&gt;\runtimes\win-x64\native\&gt;" />
+  </Target>
+  <Target Name="CopyManagedOutput" AfterTargets="Link">
+    <Copy SourceFiles="@(ManagedOutput)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

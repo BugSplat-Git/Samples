@@ -8,15 +8,15 @@ using BugSplatDotNet;
 //   handled  : a caught C# exception reported with BugSplat.Post   -> minidump, process keeps running
 //   feedback : non-crashing user feedback                          -> returns the report id
 //
-// Extra crash shapes (bugsplat-cdb .NET 10 cDAC fixtures) fault deep enough that the
-// captured minidump exercises the managed stack walk / naming:
+// Extra crash shapes fault deep enough that the captured minidump exercises the managed
+// stack walk / naming:
 //   deep     : native AV several managed frames deep (full IP->method walk fixture)
 //   generic  : throw from a closed generic method on a generic type (closed-instantiation spelling)
 //   lambda   : throw from a LINQ lambda (compiler-generated <>c naming)
 //   async    : throw from an async state machine (MoveNext naming)
 //
 // Mixed-mode shapes (P/Invoke into MyDotNetCrasherNative.dll) whose crash stack crosses the
-// C#/C++ boundary — the cases BugSplat and bugsplat-cdb symbolicate as one unified stack:
+// C#/C++ boundary — the cases BugSplat symbolicates as one unified stack:
 //   native-av        : managed -> native access violation (native frame on top)
 //   native-deep      : several native C++ frames beneath the managed transition
 //   native-callback  : managed -> native -> managed callback that throws (M/N/M interleave)
@@ -129,10 +129,10 @@ internal static class Crashers
     {
         // What this crash is supposed to look like, written before it happens, because nothing
         // can reconstruct the managed half afterwards. The header also records whether this
-        // build is JIT, ReadyToRun or NativeAOT, which is what decides the symbolication path
-        // the fixture exercises — see BugSplat-Git/bugsplat-cdb#14. Recorded here, one frame
-        // above the crash method, so it includes the sample frames; the shapes that fault
-        // further down (deep, generic, lambda, async) add their own frames below it.
+        // build is JIT, ReadyToRun or NativeAOT, which decides how its managed frames are
+        // named. Recorded here, one frame above the crash method, so it includes the sample
+        // frames; the shapes that fault further down (deep, generic, lambda, async) add their
+        // own frames below it.
         CrashExpectation.Record(mode);
 
         switch (mode)

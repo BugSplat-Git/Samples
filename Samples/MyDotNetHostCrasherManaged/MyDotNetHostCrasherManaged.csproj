@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Loaded by MyDotNetHostCrasher through hostfxr. -->
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>MyDotNetHostCrasherManaged</AssemblyName>
+    <RootNamespace>MyDotNetHostCrasherManaged</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- A component loaded by a custom .NET host needs its own runtimeconfig.json and deps.json. -->
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <!-- Windows PDB, the format BugSplat's symbol upload fingerprints. -->
+    <DebugType>full</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Remove="System.Net.Http" />
+  </ItemGroup>
+
+</Project>

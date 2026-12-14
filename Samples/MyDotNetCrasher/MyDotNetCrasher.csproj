@@ -39,7 +39,7 @@
     <BugSplatNative Include="$(BugSplatBin)BugSplatMonitor.exe" />
     <BugSplatNative Include="$(BugSplatBin)BugSplatReporter.exe" />
     <BugSplatNative Include="$(BugSplatBin)BugSplatWer.dll" />
-    <!-- Native crash surface for the mixed-mode modes (+ its PDB, so BugSplat/bugsplat-cdb
+    <!-- Native crash surface for the mixed-mode modes (+ its PDB, so BugSplat
          can symbolicate the native half of the stack). -->
     <BugSplatNative Include="$(NativeCrasherBin)MyDotNetCrasherNative.dll" />
     <BugSplatNative Include="$(NativeCrasherBin)MyDotNetCrasherNative.pdb" />

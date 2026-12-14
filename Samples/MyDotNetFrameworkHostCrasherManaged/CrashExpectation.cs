@@ -18,8 +18,8 @@ using System.Text;
 /// runtime reports the frames that actually exist rather than the ones that were written.
 ///
 /// The header matters as much as the frames. Which of JIT, ReadyToRun and NativeAOT
-/// produced the code decides which symbolication path in bugsplat-cdb has to handle the
-/// crash, and a fixture is not interpretable without knowing which one it exercises.
+/// produced the code decides how the crash's managed frames have to be named, and an
+/// expected stack is not interpretable without knowing which one it came from.
 /// </summary>
 internal static class CrashExpectation
 {
@@ -68,9 +68,9 @@ internal static class CrashExpectation
                 var file = frame!.GetFileName();
                 var where = string.IsNullOrEmpty(file) ? string.Empty : $"  [{file}:{frame.GetFileLineNumber()}]";
 
-                // An identity that survives mangling. When bugsplat-cdb resolves an AOT
-                // frame to an ILC name, the token still says which method it really is,
-                // so an oracle can assert the right frame without agreeing on spelling.
+                // An identity that survives mangling. When an AOT frame is symbolicated
+                // to an ILC name, the token still says which method it really is, so a
+                // comparison can match the right frame without agreeing on spelling.
                 var token = TokenOf(method);
                 text.AppendLine($"{i,4}  {type}.{method.Name}{where}{token}");
             }
