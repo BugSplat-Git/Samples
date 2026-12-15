@@ -3,8 +3,8 @@
 # The release publishes a zip, so the pin is the zip's SHA-256. To upgrade, change $Version and
 # $Sha256 together; the release has the digest beside the zip
 # (bugsplat-cli-x86_64-pc-windows-msvc.zip.sha256). Windows on Arm runs this x64 build.
-$Version = "v0.2.0"
-$Sha256 = "REPLACE_WITH_V0.2.0_SHA256"
+$Version = "v0.4.0"
+$Sha256 = "7c73f67c95ceba357097d28d4599c8b5054c74e7c11128e4c2de30d44e319cc8"
 
 $ErrorActionPreference = "Stop"
 
@@ -12,10 +12,6 @@ $asset = "bugsplat-cli-x86_64-pc-windows-msvc.zip"
 $exePath = Join-Path $PSScriptRoot "bugsplat.exe"
 # Kept beside the exe, so each build can check the exe against the zip the pin covers
 $zipPath = Join-Path $PSScriptRoot $asset
-
-if ($Sha256 -notmatch '^[0-9a-fA-F]{64}$') {
-    throw "Tools\Get-BugSplatCli.ps1 pins no SHA-256 for bugsplat-cli $Version yet: set `$Sha256 to the digest of $asset"
-}
 
 # .NET's SHA256 and ZipFile rather than Get-FileHash and Expand-Archive, which fail to autoload
 # when pwsh 7 launches this
