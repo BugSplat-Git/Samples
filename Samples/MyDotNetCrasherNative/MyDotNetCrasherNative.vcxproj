@@ -40,7 +40,7 @@
     <ClCompile>
       <LanguageStandard>stdcpp17</LanguageStandard>
       <!-- Emit a PDB in every config; the crash reports are only useful with symbols,
-           and Release ships the PDB to BugSplat via symbol-upload. -->
+           and Release ships the PDB to BugSplat via the BugSplat CLI. -->
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <!-- Keep the deep-frame chain intact in Release so mixed-mode stacks stay legible;
            __declspec(noinline) in the source guards the specific chain. -->
