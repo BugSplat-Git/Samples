@@ -16,7 +16,7 @@ protected:
 	afx_msg void OnBrowseAttachment();
 
 public:
-	CString m_strTitle;
+	CString m_strGroup;
 	CString m_strDescription;
 	CString m_strAttachmentPath;
 };

@@ -623,7 +623,7 @@ void CollectUserFeedback()
 	wprintf(L"\nSending user feedback to BugSplat...\n");
 
 	bool success = g_BugSplat.PostFeedback(
-		L"Save project issue",
+		L"Bug",
 		L"The application froze for several seconds while I was saving my project."
 	);
 

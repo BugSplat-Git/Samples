@@ -695,19 +695,19 @@ namespace winrt::MyWinUI3Crasher::implementation
         form.Children().Append(segWrap);
         selectSegment(0);
 
-        // Title (required)
+        // Group (required)
         {
             StackPanel labelRow;
             labelRow.Orientation(Orientation::Horizontal);
             labelRow.Spacing(3);
-            labelRow.Children().Append(MakeText(L"Title", 13, BrushRes(L"TextSecondaryBrush"), true));
+            labelRow.Children().Append(MakeText(L"Group", 13, BrushRes(L"TextSecondaryBrush"), true));
             labelRow.Children().Append(MakeText(L"*", 13, BrushRes(L"AsteriskBrush"), true));
             form.Children().Append(labelRow);
         }
-        TextBox titleBox;
-        titleBox.Style(StyleRes(L"BoxedTextBoxStyle"));
-        titleBox.PlaceholderText(L"Brief summary");
-        form.Children().Append(titleBox);
+        TextBox groupBox;
+        groupBox.Style(StyleRes(L"BoxedTextBoxStyle"));
+        groupBox.PlaceholderText(L"UX (Menus)");
+        form.Children().Append(groupBox);
 
         // Description (optional)
         form.Children().Append(MakeText(L"Description", 13, BrushRes(L"TextSecondaryBrush"), true));
@@ -869,10 +869,10 @@ namespace winrt::MyWinUI3Crasher::implementation
         footer.Child(footerGrid);
         form.Children().Append(footer);
 
-        // Enable Send only when the trimmed title is non-empty.
-        titleBox.TextChanged([titleBox, sendButton](auto&&, auto&&)
+        // Enable Send only when the trimmed group is non-empty.
+        groupBox.TextChanged([groupBox, sendButton](auto&&, auto&&)
         {
-            sendButton.IsEnabled(!Trim(std::wstring(titleBox.Text().c_str())).empty());
+            sendButton.IsEnabled(!Trim(std::wstring(groupBox.Text().c_str())).empty());
         });
 
         // =========================== THANK YOU ===========================
@@ -985,8 +985,8 @@ namespace winrt::MyWinUI3Crasher::implementation
         {
             // Keep this alive across resume_background(): the window can close mid-upload.
             auto lifetime = get_strong();
-            std::wstring title = Trim(std::wstring(titleBox.Text().c_str()));
-            if (title.empty())
+            std::wstring group = Trim(std::wstring(groupBox.Text().c_str()));
+            if (group.empty())
             {
                 co_return;
             }
@@ -1029,7 +1029,7 @@ namespace winrt::MyWinUI3Crasher::implementation
 
             // PostFeedback blocks on the monitor process; run it off the UI thread.
             co_await winrt::resume_background();
-            FeedbackResult fr = g_bugsplat.PostFeedbackWithResult(title.c_str(), description.c_str(), attachments);
+            FeedbackResult fr = g_bugsplat.PostFeedbackWithResult(group.c_str(), description.c_str(), attachments);
             co_await wil::resume_foreground(this->DispatcherQueue());
 
             spinner.IsActive(false);
@@ -1059,7 +1059,7 @@ namespace winrt::MyWinUI3Crasher::implementation
                 copyButton.Visibility(Visibility::Collapsed);
             }
 
-            AddRecentActivity(L"Feedback", hstring{ L"\u201C" + title + L"\u201D" }, L"just now", true);
+            AddRecentActivity(L"Feedback", hstring{ L"\u201C" + group + L"\u201D" }, L"just now", true);
 
             thankYou.Visibility(Visibility::Visible);
 

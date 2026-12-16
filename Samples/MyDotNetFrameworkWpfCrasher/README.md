@@ -43,7 +43,7 @@ build without uploading, pass `/p:BugSplatSymbolUpload=false`.
 | --- | --- |
 | **Crash** | An unhandled managed exception on the UI thread; BugSplat's native in-process filter captures a minidump. |
 | **Non-Crash Error** | `BugSplat.Post(exception)` inside the `catch` writes a minidump of the caught exception and uploads it; the app keeps running. |
-| **User Feedback** | `BugSplat.PostFeedback(...)`, returning a crash id + info URL. |
+| **User Feedback** | `BugSplat.PostFeedback(...)`, returning a crash id + info URL. The form's **Group** is the category the report is filed under, such as "Bug", "Friction" or "Idea"; the details go in **What happened?**. |
 | **Hang** | Freezes the UI thread for good. BugSplatMonitor notices within about 10 seconds. Because the sample doesn't set `QuietMode`, it then asks whether to end the app and send a report, and shows the Crash Report dialog; the report goes out once both are answered, and the app is ended. Answering **No** waits 30 seconds before the normal 5-second polling cycle resumes. |
 | **Mixed-Mode Crash** | P/Invokes `MyDotNetCrasherNative.dll` into a native access violation; BugSplat symbolicates one unified C#/C++ stack. |
 | **Heap Corruption** | A C++ library (`MyDotNetCrasherNative.dll`) frees the same heap block twice; Windows fail-fasts the process. Captured **only through WER**; the card is disabled until `BugSplatWer.dll` is registered (see below). |

@@ -75,13 +75,13 @@ public sealed partial class MainWindow : Window
 
     private async Task ShowFeedbackDialogAsync()
     {
-        var title = new TextBox { Header = "Title", Style = (Style)Application.Current.Resources["BoxedTextBoxStyle"], PlaceholderText = "Short summary" };
+        var group = new TextBox { Header = "Group", Style = (Style)Application.Current.Resources["BoxedTextBoxStyle"], PlaceholderText = "Bug" };
         var description = new TextBox { Header = "What happened?", Style = (Style)Application.Current.Resources["BoxedTextBoxStyle"], PlaceholderText = "Tell us more", AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, MinHeight = 96 };
         var name = new TextBox { Header = "Name", Style = (Style)Application.Current.Resources["BoxedTextBoxStyle"], PlaceholderText = "optional" };
         var email = new TextBox { Header = "Email", Style = (Style)Application.Current.Resources["BoxedTextBoxStyle"], PlaceholderText = "optional" };
 
         var panel = new StackPanel { Spacing = 12, MinWidth = 420 };
-        panel.Children.Add(title);
+        panel.Children.Add(group);
         panel.Children.Add(description);
         panel.Children.Add(name);
         panel.Children.Add(email);
@@ -103,11 +103,11 @@ public sealed partial class MainWindow : Window
         if (!string.IsNullOrWhiteSpace(email.Text)) App.BugSplat.Email = email.Text;
 
         // Read the text boxes here: XAML controls only work on the UI thread.
-        var feedbackTitle = string.IsNullOrWhiteSpace(title.Text) ? "Feedback" : title.Text;
+        var feedbackGroup = string.IsNullOrWhiteSpace(group.Text) ? "Feedback" : group.Text;
         var feedbackDescription = description.Text;
 
         // PostFeedback blocks on the monitor process; keep it off the UI thread.
-        var result = await Task.Run(() => App.BugSplat.PostFeedback(feedbackTitle, feedbackDescription));
+        var result = await Task.Run(() => App.BugSplat.PostFeedback(feedbackGroup, feedbackDescription));
 
         AddRecentActivity(result.Success ? $"Feedback sent · crash {result.CrashId}" : "Feedback could not be sent", "just now");
         await ShowResultAsync(result);
