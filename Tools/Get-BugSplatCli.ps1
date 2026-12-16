@@ -1,10 +1,11 @@
 # Downloads bugsplat.exe, the BugSplat CLI, from the BugSplat-Git/bugsplat-cli GitHub release into
-# this folder. The samples' post-build steps upload symbols with it (see Directory.Build.targets).
-# The release publishes a zip, so the pin is the zip's SHA-256. To upgrade, change $Version and
-# $Sha256 together; the release has the digest beside the zip
+# this folder. It isn't checked in: builds run this first, then upload symbols with the exe or put it
+# in an SDK zip. The release publishes a zip, so the pin is the zip's SHA-256. To upgrade, change
+# $Version and $Sha256 together; the release has the digest beside the zip
 # (bugsplat-cli-x86_64-pc-windows-msvc.zip.sha256). Windows on Arm runs this x64 build.
-$Version = "v0.4.0"
-$Sha256 = "7c73f67c95ceba357097d28d4599c8b5054c74e7c11128e4c2de30d44e319cc8"
+# Other BugSplat repositories have identical copies of this script: update them together.
+$Version = "v0.5.0"
+$Sha256 = "de773028de720dc98b47f64b9b3902af6a99f35223d4f2231d1efdbe18eb1d71"
 
 $ErrorActionPreference = "Stop"
 
