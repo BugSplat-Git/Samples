@@ -16,7 +16,7 @@
 //
 //        In order to assure that crashes sent to the BugSplat website yield stack traces with file/line # information,
 //        a Visual Studio post build event sends the exe, the managed assembly and their .pdb files to BugSplat using
-//        the symbol-upload-windows utility.  If you do not want to send these files, simply disable the post build event.
+//        the BugSplat CLI (Tools\bugsplat.exe).  If you do not want to send these files, simply disable the post build event.
 //
 //        More information is available online at https://www.bugsplat.com
 

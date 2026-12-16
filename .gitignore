@@ -25,7 +25,10 @@ BugSplat/*/*/bin/BugSplatDotNet.*
 BugSplat/*/*/bin/nethost.dll
 BugSplat/*/*/bin/bugsplat-expected-stack.txt
 
-# Downloaded by Tools\Get-SymbolUpload.ps1 on the first build
+# Downloaded by Tools\Get-BugSplatCli.ps1 on the first build
+Tools/bugsplat.exe
+Tools/bugsplat-cli-*.zip
+# From SDK releases before the BugSplat CLI
 Tools/symbol-upload-windows.exe
 
 # Your BugSplat Client ID and Secret
